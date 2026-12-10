@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doorgeefluik — Tweedehands marktplaats voor studenten</title>
+<meta name="description" content="Doorgeefluik is een app waarmee studenten in hun eigen studentenstad tweedehands spullen kopen, verkopen en doorgeven.">
+<style>
+  :root{
+    --green-900:#12362a;
+    --green-700:#1d5c45;
+    --green-500:#2e8b62;
+    --green-200:#cfe8dc;
+    --green-050:#f1f8f4;
+    --sand-100:#f7f4ee;
+    --ink:#16211d;
+    --muted:#5b6a63;
+    --line:#dfe6e1;
+    --white:#ffffff;
+    --radius:14px;
+    --maxw:1100px;
+    --shadow:0 1px 2px rgba(18,54,42,.06), 0 8px 24px rgba(18,54,42,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.25;margin:0}
+  a{color:var(--green-700)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:18px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--green-900);text-decoration:none}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--green-500),var(--green-900));
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+  }
+  nav.main{margin-left:auto;display:flex;gap:22px;align-items:center}
+  nav.main a{
+    text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;
+    padding:6px 0;border-bottom:2px solid transparent;
+  }
+  nav.main a:hover{color:var(--green-700);border-bottom-color:var(--green-200)}
+
+  .lang{
+    display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;
+    background:var(--white);flex:0 0 auto;
+  }
+  .lang button{
+    font:inherit;font-size:.82rem;font-weight:600;letter-spacing:.02em;
+    padding:7px 14px;border:0;background:transparent;color:var(--muted);
+    cursor:pointer;transition:.15s;
+  }
+  .lang button[aria-pressed="true"]{background:var(--green-700);color:#fff}
+  .lang button:not([aria-pressed="true"]):hover{background:var(--green-050);color:var(--green-700)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 380px at 88% -10%, rgba(46,139,98,.16), transparent 62%),
+      linear-gradient(180deg,var(--green-050),var(--white));
+    border-bottom:1px solid var(--line);
+    padding:74px 0 66px;
+  }
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--green-700);
+    background:var(--green-200);padding:5px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(2rem,4.3vw,3.1rem);letter-spacing:-.02em;color:var(--green-900)}
+  .hero p.lead{font-size:1.1rem;color:var(--muted);margin:20px 0 0;max-width:52ch}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  }
+  .btn.primary{background:var(--green-700);color:#fff}
+  .btn.primary:hover{background:var(--green-900)}
+  .btn.ghost{border-color:var(--line);color:var(--green-900);background:var(--white)}
+  .btn.ghost:hover{border-color:var(--green-500);color:var(--green-700)}
+
+  .phone{
+    background:var(--white);border:1px solid var(--line);border-radius:26px;
+    padding:16px;box-shadow:var(--shadow);max-width:330px;margin-left:auto;
+  }
+  .phone-inner{background:var(--green-050);border-radius:16px;padding:16px}
+  .phone-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .phone-head span{font-size:.78rem;font-weight:700;color:var(--green-900);letter-spacing:.04em}
+  .phone-head em{font-size:.7rem;color:var(--muted);font-style:normal}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px}
+  .pcard strong{display:block;font-size:.86rem;color:var(--ink)}
+  .pcard small{font-size:.76rem;color:var(--muted)}
+  .pcard .pts{float:right;font-size:.74rem;font-weight:700;color:var(--green-700)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--green-200);color:var(--green-900)}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  section.alt{background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:66ch;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.015em;color:var(--green-900)}
+  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.02rem}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.02rem;color:var(--green-900);margin-bottom:8px}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .num{
+    width:30px;height:30px;border-radius:9px;background:var(--green-050);
+    color:var(--green-700);font-weight:700;font-size:.85rem;
+    display:grid;place-items:center;margin-bottom:14px;border:1px solid var(--green-200);
+  }
+
+  /* ---------- Table ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
+  caption{text-align:left;padding:16px 18px 0;font-size:.85rem;color:var(--muted)}
+  th,td{padding:12px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--green-900);color:#fff;font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:var(--green-050)}
+  td:first-child{font-weight:600;color:var(--green-900);white-space:nowrap}
+
+  /* ---------- Two column ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1.05rem;color:var(--green-900);margin-bottom:14px}
+  .panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
+  .panel li{margin-bottom:9px}
+  .panel.good{border-top:3px solid var(--green-500)}
+  .panel.risk{border-top:3px solid #c98a2e}
+  .panel.risk h3{color:#8a5a12}
+
+  /* ---------- Process ---------- */
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:20px 22px 20px 66px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:20px;top:19px;
+    width:30px;height:30px;border-radius:50%;background:var(--green-700);color:#fff;
+    display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  }
+  ol.steps strong{display:block;color:var(--green-900);margin-bottom:3px}
+  ol.steps span{color:var(--muted);font-size:.93rem}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--green-900);color:#cfe8dc;padding:46px 0 34px;font-size:.9rem}
+  footer.site a{color:#fff}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  footer.site h4{color:#fff;font-size:.95rem;margin:0 0 8px}
+  footer.site p{margin:0;max-width:46ch;line-height:1.6}
+  .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);color:#9dc4b1;font-size:.82rem}
+
+  [data-en]{display:none}
+  html[data-lang="en"] [data-nl]{display:none}
+  html[data-lang="en"] [data-en]{display:revert}
+
+  @media (max-width:900px){
+    .hero .grid{grid-template-columns:1fr;gap:34px}
+    .phone{margin:0 auto}
+    .cards{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+    nav.main{display:none}
+  }
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr}
+    section{padding:48px 0}
+    .hero{padding:52px 0 46px}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark">DF</span>
+      <span>Doorgeefluik</span>
+    </a>
+    <nav class="main">
+      <a href="#concept"><span data-nl>Concept</span><span data-en>Concept</span></a>
+      <a href="#features"><span data-nl>Functies</span><span data-en>Features</span></a>
+      <a href="#stakeholders"><span data-nl>Stakeholders</span><span data-en>Stakeholders</span></a>
+      <a href="#impact"><span data-nl>Impact</span><span data-en>Impact</span></a>
+      <a href="#risks"><span data-nl>Risico's</span><span data-en>Risks</span></a>
+      <a href="#research"><span data-nl>Onderzoek</span><span data-en>Research</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Taal / Language">
+      <button type="button" id="btn-nl" aria-pressed="true">NL</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow" data-nl>Design challenge · NHL Stenden · BEH</span>
+        <span class="eyebrow" data-en>Design challenge · NHL Stenden · BEH</span>
+        <h1 data-nl>Spullen een tweede leven geven, in je eigen studentenstad.</h1>
+        <h1 data-en>Giving things a second life, in your own student city.</h1>
+        <p class="lead" data-nl>Doorgeefluik is een app waarmee studenten in Leeuwarden tweedehands meubels, kleding, boeken en keukengerei kopen, verkopen en doorgeven. Lokaal ophalen in plaats van verzenden, met een loyaliteitsprogramma dat jou en lokale ondernemers voordeel oplevert.</p>
+        <p class="lead" data-en>Doorgeefluik is an app that lets students in Leeuwarden buy, sell and pass on second-hand furniture, clothing, books and kitchen equipment. Local pickup instead of shipping, with a loyalty programme that benefits both you and local businesses.</p>
+        <div class="actions">
+          <a class="btn primary" href="#concept"><span data-nl>Ontdek het concept</span><span data-en>Explore the concept</span></a>
+          <a class="btn ghost" href="#research"><span data-nl>Bekijk het onderzoek</span><span data-en>See the research</span></a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-inner">
+          <div class="phone-head">
+            <span>DOORGEEFLUIK</span>
+            <em>Leeuwarden</em>
+          </div>
+          <div class="chips">
+            <span class="chip">Meubels</span>
+            <span class="chip">Kleding</span>
+            <span class="chip">Boeken</span>
+            <span class="chip">Keuken</span>
+          </div>
+          <div class="pcard"><span class="pts">+45</span><strong>Bureau, 120 × 60 cm</strong><small>€35 · 1,2 km · ophalen</small></div>
+          <div class="pcard"><span class="pts">+20</span><strong>Stoel (set van 2)</strong><small>€25 · 800 m · ophalen</small></div>
+          <div class="pcard"><span class="pts">+60</span><strong>Kledingrek</strong><small>€15 · 2,4 km · ophalen</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Het concept</h2>
+        <h2 data-en>The concept</h2>
+        <p data-nl>Doorgeefluik is een digitaal platform voor Nederlandse en internationale studenten om tweedehands producten te kopen en verkopen binnen hun eigen studentenstad. Het concept maakt tweedehands shoppen betaalbaar en toegankelijk, stimuleert hergebruik en versterkt de lokale studentengemeenschap.</p>
+        <p data-en>Doorgeefluik is a digital marketplace for Dutch and international students to buy and sell second-hand products within their own student city. The concept makes second-hand shopping affordable and accessible while encouraging reuse and strengthening the local student community.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="num">1</div>
+          <h3 data-nl>Kopen, verkopen, doorgeven</h3>
+          <h3 data-en>Buy, sell, pass on</h3>
+          <p data-nl>Een marktplaats waar studenten spullen die ze niet meer gebruiken doorverkopen aan medestudenten — meubels, kleding, boeken en keukengerei. Een product krijgt zo een tweede of derde leven.</p>
+          <p data-en>A marketplace where students resell the things they no longer use to fellow students — furniture, clothing, books and kitchen equipment. A product gets a second or third life.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3 data-nl>Lokaal ophalen</h3>
+          <h3 data-en>Local pickup</h3>
+          <p data-nl>Ophalen bij de verkoper, op de fiets of lopend. Studenten wonen in dezelfde stad, dus er is geen verzendbedrijf nodig. Dat scheelt verzendkosten, verpakking en uitstoot.</p>
+          <p data-en>Collect the item from the seller, by bike or on foot. Students live in the same city, so no courier is needed. That saves shipping costs, packaging and emissions.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3 data-nl>Loyaliteitspunten</h3>
+          <h3 data-en>Loyalty points</h3>
+          <p data-nl>Punten verdienen door eerlijk te handelen, te verkopen en te kopen. Met die punten krijg je korting bij lokale winkels en op het jaarlijkse studentenevenement.</p>
+          <p data-en>Earn points through honest trading, selling and buying. Those points give you discounts at local shops and at the annual student event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Wat de app doet</h2>
+        <h2 data-en>What the app does</h2>
+        <p data-nl>De voorgestelde functies komen uit de interviews met tweedehandsbusinesses in Leeuwarden (LOOOP, Omrin Estafette, De Plek en Appel &amp; Ei) en uit de gesprekken met potentiële gebruikers.</p>
+        <p data-en>The proposed features come from interviews with second-hand businesses in Leeuwarden (LOOOP, Omrin Estafette, De Plek and Appel &amp; Ei) and from conversations with potential users.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3 data-nl>Geverifieerde studentenaccounts</h3>
+          <h3 data-en>Verified student accounts</h3>
+          <p data-nl>Verificatie van de studentenstatus en reviews, zodat kopers en verkopers weten met wie ze te maken hebben.</p>
+          <p data-en>Verification of student status plus reviews, so buyers and sellers know who they are dealing with.</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Filters en chat</h3>
+          <h3 data-en>Filters and chat</h3>
+          <p data-nl>Zoeken op categorie, afstand en prijs, met een chatfunctie om een ophaalmoment af te spreken.</p>
+          <p data-en>Search by category, distance and price, with a chat function to arrange a pickup time.</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Verhuis-sectie</h3>
+          <h3 data-en>Moving-in / moving-out section</h3>
+          <p data-nl>Een aparte sectie voor studenten die verhuizen of hun studie afronden en hun inboedel niet mee kunnen nemen.</p>
+          <p data-en>A dedicated section for students who are moving or finishing their studies and cannot take their belongings with them.</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Veilige betalingen</h3>
+          <h3 data-en>Secure payments</h3>
+          <p data-nl>Een veilige betaaloplossing met transparante kosten, zodat een transactie betrouwbaar voelt voor beide partijen.</p>
+          <p data-en>A secure payment solution with transparent fees, so a transaction feels reliable for both sides.</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Kwaliteit en duidelijke foto's</h3>
+          <h3 data-en>Quality and clear photos</h3>
+          <p data-nl>Verkopers geven de staat, het materiaal en duidelijke foto's van een product, zodat kopers een goede keuze kunnen maken zonder het item eerst aan te raken.</p>
+          <p data-en>Sellers provide the condition, material and clear photos of an item, so buyers can make a good decision without touching it first.</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Nederlands en Engels</h3>
+          <h3 data-en>Dutch and English</h3>
+          <p data-nl>De app is beschikbaar in beide talen, zodat internationale studenten het platform net zo makkelijk begrijpen.</p>
+          <p data-en>The app is available in both languages, so international students understand the platform just as easily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAKEHOLDERS -->
+  <section id="stakeholders">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Stakeholders en hun plek</h2>
+        <h2 data-en>Stakeholders and where they sit</h2>
+        <p data-nl>Stakeholders zijn verdeeld op basis van hoeveel invloed ze hebben op Doorgeefluik (power) en hoeveel belang ze erbij hebben (interest), volgens de stakeholderbenadering van Freeman (1984).</p>
+        <p data-en>Stakeholders are mapped by how much influence they have over Doorgeefluik (power) and how much they have at stake (interest), following Freeman's (1984) stakeholder approach.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption data-nl>Power/Interest-matrix — strategie per groep</caption>
+          <caption data-en>Power/Interest matrix — strategy per group</caption>
+          <thead>
+            <tr>
+              <th data-nl>Positie</th><th data-en>Position</th>
+              <th data-nl>Strategie</th><th data-en>Strategy</th>
+              <th data-nl>Stakeholders</th><th data-en>Stakeholders</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-nl>Veel macht / veel belang</td><td data-en>High power / high interest</td>
+              <td data-nl>Nauw betrekken</td><td data-en>Manage closely</td>
+              <td data-nl>Studenten (kopers en verkopers), studentenverenigingen</td>
+              <td data-en>Students (buyers and sellers), student associations</td>
+            </tr>
+            <tr>
+              <td data-nl>Veel macht / weinig belang</td><td data-en>High power / low interest</td>
+              <td data-nl>Tevreden houden</td><td data-en>Keep satisfied</td>
+              <td data-nl>Universiteiten, adverteerders</td>
+              <td data-en>Universities, advertisers</td>
+            </tr>
+            <tr>
+              <td data-nl>Weinig macht / veel belang</td><td data-en>Low power / high interest</td>
+              <td data-nl>Geïnformeerd houden</td><td data-en>Keep informed</td>
+              <td data-nl>Lokale ondernemers, studentengemeenschap, het milieu, toekomstige generaties</td>
+              <td data-en>Local businesses, student community, the environment, future generations</td>
+            </tr>
+            <tr>
+              <td data-nl>Weinig macht / weinig belang</td><td data-en>Low power / low interest</td>
+              <td data-nl>Monitoren</td><td data-en>Monitor</td>
+              <td data-nl>Afvalverwerkingsbedrijven</td>
+              <td data-en>Waste management companies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Waarde voor wie meedoet</h2>
+        <h2 data-en>Value for everyone involved</h2>
+        <p data-nl>De waarde ontstaat door samenwerking met studenten, lokale ondernemers, universiteiten en studentenverenigingen — economisch, sociaal en ecologisch.</p>
+        <p data-en>The value is created by working together with students, local businesses, universities and student associations — economically, socially and environmentally.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-nl>Soort waarde</th><th data-en>Type of value</th>
+              <th data-nl>Wie profiteert</th><th data-en>Who benefits</th>
+              <th data-nl>Hoe</th><th data-en>How</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-nl>Economisch</td><td data-en>Economic</td>
+              <td data-nl>Studenten</td><td data-en>Students</td>
+              <td data-nl>Verkopers verdienen aan spullen die ze niet meer gebruiken, kopers betalen minder dan nieuwprijs.</td>
+              <td data-en>Sellers earn from items they no longer use, buyers pay less than the price of new.</td>
+            </tr>
+            <tr>
+              <td data-nl>Economisch</td><td data-en>Economic</td>
+              <td data-nl>Lokale ondernemers</td><td data-en>Local businesses</td>
+              <td data-nl>Het loyaliteitsprogramma trekt nieuwe klanten naar winkels en horeca in de stad.</td>
+              <td data-en>The loyalty programme brings new customers to shops and hospitality in the city.</td>
+            </tr>
+            <tr>
+              <td data-nl>Sociaal</td><td data-en>Social</td>
+              <td data-nl>Studenten en verenigingen</td><td data-en>Students and associations</td>
+              <td data-nl>Een jaarlijks studentenevenement en het platform zelf brengen studenten samen.</td>
+              <td data-en>An annual student event and the platform itself bring students together.</td>
+            </tr>
+            <tr>
+              <td data-nl>Sociaal</td><td data-en>Social</td>
+              <td data-nl>Universiteiten</td><td data-en>Universities</td>
+              <td data-nl>Zij kunnen het platform onder studenten promoten en duurzame consumptie stimuleren.</td>
+              <td data-en>They can promote the platform among students and encourage sustainable consumption.</td>
+            </tr>
+            <tr>
+              <td data-nl>Ecologisch</td><td data-en>Environmental</td>
+              <td data-nl>Het milieu</td><td data-en>The environment</td>
+              <td data-nl>Hergebruik vermindert afval, en lokaal ophalen vermindert verzendkosten en verpakking.</td>
+              <td data-en>Reuse reduces waste, and local pickup cuts shipping costs and packaging.</td>
+            </tr>
+            <tr>
+              <td data-nl>Ecologisch</td><td data-en>Environmental</td>
+              <td data-nl>Toekomstige generaties</td><td data-en>Future generations</td>
+              <td data-nl>Duurzamere consumptie draagt bij aan een schonere leefomgeving.</td>
+              <td data-en>More sustainable consumption contributes to a cleaner living environment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section id="risks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Waar het mis kan gaan</h2>
+        <h2 data-en>Where it can go wrong</h2>
+        <p data-nl>Waarde kan ook worden afgebroken (value co-destruction). Als deze risico's niet goed worden ondervangen, verliest de gebruiker vertrouwen in het platform.</p>
+        <p data-en>Value can also be destroyed (value co-destruction). If these risks are not handled well, users lose trust in the platform.</p>
+      </div>
+      <div class="split">
+        <div class="panel risk">
+          <h3 data-nl>Risico's</h3>
+          <h3 data-en>Risks</h3>
+          <ul>
+            <li data-nl><strong>Nepverkopers en -kopers.</strong> Mensen die verificatie omzeilen en producten aanbieden die niet bestaan.</li>
+            <li data-en><strong>Fake sellers and buyers.</strong> People who bypass verification and offer products that do not exist.</li>
+            <li data-nl><strong>Producten van slechte kwaliteit.</strong> Een item dat niet aan de verwachting voldoet, of onderdelen mist.</li>
+            <li data-en><strong>Poor quality products.</strong> An item that does not meet expectations, or is missing parts.</li>
+            <li data-nl><strong>Privacy en persoonsgegevens.</strong> Registratie, locatie en verificatie vragen data; een datalek kost vertrouwen.</li>
+            <li data-en><strong>Privacy and personal data.</strong> Registration, location and verification require data; a data breach costs trust.</li>
+          </ul>
+        </div>
+        <div class="panel good">
+          <h3 data-nl>Hoe we dat aanpakken</h3>
+          <h3 data-en>How we address it</h3>
+          <ul>
+            <li data-nl>Verificatie van de studentenstatus en zichtbare reviews, zodat een profiel te controleren is vóór contact.</li>
+            <li data-en>Verification of student status and visible reviews, so a profile can be checked before contact.</li>
+            <li data-nl>Duidelijke eisen aan foto's en productbeschrijvingen; kwaliteit boven kwantiteit, naar het voorbeeld van De Plek.</li>
+            <li data-en>Clear requirements for photos and product descriptions; quality over quantity, following De Plek's example.</li>
+            <li data-nl>Zo min mogelijk persoonsgegevens verzamelen en transparant zijn over wat er wel nodig is.</li>
+            <li data-en>Collect as little personal data as possible and be transparent about what is genuinely needed.</li>
+            <li data-nl>Twee partijen die elkaar lokaal ontmoeten, in plaats van een anonieme verzending.</li>
+            <li data-en>Two parties who meet locally, instead of an anonymous shipment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-nl>Hoe we dit getest hebben</h2>
+        <h2 data-en>How we tested this</h2>
+        <p data-nl>Een eerste enquête onder 46 respondenten bracht mogelijke drempels in kaart: verzendkosten, levertijden, onbetrouwbare verkopers en vervoersproblemen. Daarna zijn semi-gestructureerde interviews met prototype-taken opgezet om te begrijpen waaróm die drempels er zijn. De voorlopige enquêteresultaten zijn achtergrond, niet het hoofdbewijs.</p>
+        <p data-en>A first survey of 46 respondents identified possible barriers: shipping costs, delivery times, unreliable sellers and transport difficulties. Semi-structured interviews with prototype tasks were then set up to understand why those barriers exist. The preliminary survey results are background, not the main evidence.</p>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr 1fr">
+        <div class="card">
+          <h3 data-nl>Onderzoeksvraag</h3>
+          <h3 data-en>Research question</h3>
+          <p data-nl>Hoe kan het Doorgeefluik-prototype worden verbeterd om beter aan te sluiten op de behoeften en verwachtingen van studenten in Leeuwarden?</p>
+          <p data-en>How can the Doorgeefluik prototype be improved to better meet the needs and expectations of students living in Leeuwarden?</p>
+        </div>
+        <div class="card">
+          <h3 data-nl>Aanpak</h3>
+          <h3 data-en>Approach</h3>
+          <p data-nl>Criteriumgerichte purposive sampling, tien studenten van 18 jaar en ouder die in Leeuwarden studeren en op zichzelf wonen. Semi-gestructureerde interviews van 25–35 minuten met drie prototype-taken: kopen, verkopen en vertrouwen controleren. Analyse volgens de thematische methode van Braun en Clarke (2006).</p>
+          <p data-en>Criterion-based purposive sampling, ten students aged 18 or over who study in Leeuwarden and live independently. Semi-structured interviews of 25–35 minutes with three prototype tasks: buying, selling and checking trust. Analysis following Braun and Clarke's (2006) thematic method.</p>
+        </div>
+      </div>
+      <div style="margin-top:30px">
+        <h3 style="color:var(--green-900);margin-bottom:16px" data-nl>Planning</h3>
+        <h3 style="color:var(--green-900);margin-bottom:16px" data-en>Timeline</h3>
+        <ol class="steps">
+          <li>
+            <strong data-nl>Voorbereiding</strong><strong data-en>Preparation</strong>
+            <span data-nl>Onderzoeksvraag, samplingcriteria en interviewgids opstellen; pilotinterview om duidelijkheid en lengte te checken.</span>
+            <span data-en>Set the research question, sampling criteria and interview guide; pilot interview to check clarity and length.</span>
+          </li>
+          <li>
+            <strong data-nl>Data verzamelen</strong><strong data-en>Data collection</strong>
+            <span data-nl>Tien individuele interviews met dezelfde prototypeversie; transcriberen en anonimiseren met deelnemer-ID's.</span>
+            <span data-en>Ten individual interviews using the same prototype version; transcribe and anonymise with participant IDs.</span>
+          </li>
+          <li>
+            <strong data-nl>Analyseren</strong><strong data-en>Analysis</strong>
+            <span data-nl>Open coderen, codes bundelen tot thema's, thema's toetsen aan de transcripten en bevindingen onderbouwen met citaten.</span>
+            <span data-en>Open coding, grouping codes into themes, testing themes against the transcripts and supporting findings with quotations.</span>
+          </li>
+          <li>
+            <strong data-nl>Prototype verbeteren en hertesten</strong><strong data-en>Improve and retest the prototype</strong>
+            <span data-nl>Aanpassingen doorvoeren op basis van de bevindingen, daarna een korte hertest met drie tot vijf studenten.</span>
+            <span data-en>Apply changes based on the findings, then a short retest with three to five students.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 data-nl>Over dit project</h2>
+        <h2 data-en>About this project</h2>
+        <p data-nl>Doorgeefluik is een design challenge van BEH2 Groep 1 aan NHL Stenden Hogeschool in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer en Roos Jonkman. Het prototype bestaat uit visuele schermen en wordt getest met potentiële gebruikers voordat het verder wordt ontwikkeld.</p>
+        <p data-en>Doorgeefluik is a design challenge by BEH2 Group 1 at NHL Stenden University in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer and Roos Jonkman. The prototype consists of visual screens and is tested with potential users before further development.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Doorgeefluik</h4>
+        <p data-nl>Tweedehands marktplaats voor studenten in Leeuwarden. Kopen, verkopen en doorgeven — lokaal, betaalbaar en duurzaam.</p>
+        <p data-en>Second-hand marketplace for students in Leeuwarden. Buy, sell and pass on — local, affordable and sustainable.</p>
+      </div>
+      <div>
+        <h4 data-nl>Bronnen</h4>
+        <h4 data-en>Sources</h4>
+        <p style="font-size:.85rem">
+          Freeman, R. E. (1984). <em>Strategic management: A stakeholder approach.</em> Pitman.<br>
+          Geissdoerfer, M., et al. (2017). The circular economy: A new sustainability paradigm? <em>Journal of Cleaner Production, 143</em>, 757–768.<br>
+          Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. <em>Qualitative Research in Psychology, 3</em>(2), 77–101.
+        </p>
+      </div>
+    </div>
+    <div class="fine">
+      <span data-nl>Design challenge · BEH2 Groep 1 · NHL Stenden Hogeschool Leeuwarden · 2026</span>
+      <span data-en>Design challenge · BEH2 Group 1 · NHL Stenden University Leeuwarden · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btnNl = document.getElementById('btn-nl');
+  var btnEn = document.getElementById('btn-en');
+  function setLang(lang){
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    btnNl.setAttribute('aria-pressed', String(lang === 'nl'));
+    btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+    try { localStorage.setItem('dg-lang', lang); } catch(e){}
+  }
+  btnNl.addEventListener('click', function(){ setLang('nl'); });
+  btnEn.addEventListener('click', function(){ setLang('en'); });
+  var saved = null;
+  try { saved = localStorage.getItem('dg-lang'); } catch(e){}
+  var initial = saved || ((navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en');
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
