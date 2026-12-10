@@ -3,571 +3,984 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doorgeefluik — Tweedehands marktplaats voor studenten</title>
-<meta name="description" content="Doorgeefluik is een app waarmee studenten in hun eigen studentenstad tweedehands spullen kopen, verkopen en doorgeven.">
+<title>Doorgeefluik — Tweedehands spullen, eerste kans voor jou</title>
+<meta name="description" content="Koop en verkoop tweedehands spullen van en voor studenten, in jouw stad. Alleen ophalen in Leeuwarden, geen verzendkosten.">
 <style>
   :root{
-    --green-900:#12362a;
-    --green-700:#1d5c45;
-    --green-500:#2e8b62;
-    --green-200:#cfe8dc;
-    --green-050:#f1f8f4;
-    --sand-100:#f7f4ee;
-    --ink:#16211d;
-    --muted:#5b6a63;
-    --line:#dfe6e1;
-    --white:#ffffff;
-    --radius:14px;
-    --maxw:1100px;
-    --shadow:0 1px 2px rgba(18,54,42,.06), 0 8px 24px rgba(18,54,42,.07);
+    --g900:#0e3b2a;
+    --g800:#14523a;
+    --g700:#1c6b4a;
+    --g600:#24855a;
+    --g500:#3aa06e;
+    --g300:#a8d5bb;
+    --g200:#cfe8d8;
+    --g100:#e6f2ea;
+    --g050:#f2f8f4;
+    --cream:#faf7f0;
+    --bg:#f7f9f7;
+    --ink:#152420;
+    --muted:#5f6f68;
+    --line:#e2e9e4;
+    --amber-bg:#fdf0cd;
+    --amber-ink:#8a6212;
+    --white:#fff;
+    --r:16px;
+    --rl:22px;
+    --sh:0 1px 2px rgba(14,59,42,.05), 0 6px 20px rgba(14,59,42,.06);
+    --shh:0 4px 10px rgba(14,59,42,.08), 0 18px 40px rgba(14,59,42,.12);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);
-    background:var(--white);
-    line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{line-height:1.25;margin:0}
-  a{color:var(--green-700)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3,h4{line-height:1.22;margin:0;letter-spacing:-.015em}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-  /* ---------- Header ---------- */
-  header.site{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.94);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
+  /* ================= HEADER ================= */
+  .topbar{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   }
-  .bar{display:flex;align-items:center;gap:18px;min-height:66px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--green-900);text-decoration:none}
-  .brand .mark{
-    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
-    background:linear-gradient(140deg,var(--green-500),var(--green-900));
-    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+  .topbar .row{display:flex;align-items:center;gap:14px;min-height:72px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+  .logo .glyph{
+    width:38px;height:38px;border-radius:11px;background:var(--g800);
+    display:grid;place-items:center;flex:0 0 auto;
   }
-  nav.main{margin-left:auto;display:flex;gap:22px;align-items:center}
-  nav.main a{
-    text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;
-    padding:6px 0;border-bottom:2px solid transparent;
+  .logo .glyph svg{width:22px;height:22px}
+  .logo b{font-size:1.26rem;font-weight:800;color:var(--g900);letter-spacing:-.025em}
+  .nav{display:flex;gap:4px;align-items:center;margin-left:14px}
+  .nav a{
+    text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500;
+    padding:9px 15px;border-radius:999px;transition:.15s;white-space:nowrap;
   }
-  nav.main a:hover{color:var(--green-700);border-bottom-color:var(--green-200)}
-
+  .nav a:hover{background:var(--g050)}
+  .nav a.on{background:var(--g100);color:var(--g800);font-weight:700}
+  .tools{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .locbtn{
+    display:flex;align-items:center;gap:7px;background:var(--white);
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+    font-size:.89rem;font-weight:600;color:var(--ink);
+  }
+  .locbtn:hover{border-color:var(--g300)}
+  .icobtn{
+    width:39px;height:39px;border-radius:50%;border:1px solid var(--line);
+    background:var(--white);display:grid;place-items:center;position:relative;
+  }
+  .icobtn:hover{border-color:var(--g300);background:var(--g050)}
+  .icobtn svg{width:19px;height:19px;stroke:var(--g900);fill:none;stroke-width:1.9}
+  .icobtn .dot{
+    position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;
+    background:#d9534f;border:1.5px solid #fff;
+  }
   .lang{
     display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;
-    background:var(--white);flex:0 0 auto;
+    background:var(--white);
   }
   .lang button{
-    font:inherit;font-size:.82rem;font-weight:600;letter-spacing:.02em;
-    padding:7px 14px;border:0;background:transparent;color:var(--muted);
-    cursor:pointer;transition:.15s;
+    border:0;background:transparent;color:var(--muted);font-size:.8rem;
+    font-weight:700;letter-spacing:.03em;padding:9px 13px;transition:.15s;
   }
-  .lang button[aria-pressed="true"]{background:var(--green-700);color:#fff}
-  .lang button:not([aria-pressed="true"]):hover{background:var(--green-050);color:var(--green-700)}
+  .lang button[aria-pressed="true"]{background:var(--g800);color:#fff}
+  .lang button:not([aria-pressed="true"]):hover{background:var(--g050);color:var(--g800)}
 
-  /* ---------- Hero ---------- */
+  /* ================= HERO ================= */
   .hero{
+    position:relative;overflow:hidden;border-radius:0 0 var(--rl) var(--rl);
+    background:#123c2b;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
     background:
-      radial-gradient(900px 380px at 88% -10%, rgba(46,139,98,.16), transparent 62%),
-      linear-gradient(180deg,var(--green-050),var(--white));
-    border-bottom:1px solid var(--line);
-    padding:74px 0 66px;
+      radial-gradient(700px 320px at 78% 22%, rgba(58,160,110,.42), transparent 66%),
+      radial-gradient(520px 300px at 12% 88%, rgba(20,82,58,.85), transparent 70%),
+      linear-gradient(115deg,#123c2b 0%,#1c5c42 46%,#2b7a56 100%);
   }
-  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-  .eyebrow{
-    display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--green-700);
-    background:var(--green-200);padding:5px 12px;border-radius:999px;margin-bottom:20px;
+  .hero-room{
+    position:absolute;right:0;top:0;bottom:0;width:52%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 26px),
+      radial-gradient(360px 260px at 60% 40%, rgba(255,236,196,.20), transparent 70%);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);
+    mask-image:linear-gradient(90deg,transparent,#000 45%);
+    pointer-events:none;
   }
-  .hero h1{font-size:clamp(2rem,4.3vw,3.1rem);letter-spacing:-.02em;color:var(--green-900)}
-  .hero p.lead{font-size:1.1rem;color:var(--muted);margin:20px 0 0;max-width:52ch}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{
-    display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;
-    padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  .hero .inner{position:relative;padding:62px 0 52px;display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:center}
+  .hero h1{
+    color:#fff;font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;letter-spacing:-.035em;
+    text-shadow:0 2px 24px rgba(0,0,0,.28);
   }
-  .btn.primary{background:var(--green-700);color:#fff}
-  .btn.primary:hover{background:var(--green-900)}
-  .btn.ghost{border-color:var(--line);color:var(--green-900);background:var(--white)}
-  .btn.ghost:hover{border-color:var(--green-500);color:var(--green-700)}
+  .hero p.sub{
+    color:#dcece3;font-size:1.06rem;margin:16px 0 0;max-width:44ch;
+    text-shadow:0 1px 10px rgba(0,0,0,.3);
+  }
+  .sellbubble{
+    justify-self:end;width:168px;height:168px;border-radius:50%;
+    background:var(--g700);color:#fff;display:grid;place-content:center;text-align:center;
+    box-shadow:0 14px 40px rgba(0,0,0,.3);transform:rotate(-7deg);border:3px solid rgba(255,255,255,.22);
+  }
+  .sellbubble strong{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+  .sellbubble span{display:block;font-size:.9rem;margin-top:4px;color:#d7ecdf}
+  .sellbubble .arw{font-size:1.9rem;line-height:1;margin-top:6px}
 
-  .phone{
-    background:var(--white);border:1px solid var(--line);border-radius:26px;
-    padding:16px;box-shadow:var(--shadow);max-width:330px;margin-left:auto;
+  /* Search panel */
+  .searchbar{
+    margin-top:26px;background:rgba(255,255,255,.98);border-radius:999px;
+    padding:7px;display:flex;align-items:center;gap:6px;box-shadow:0 12px 34px rgba(0,0,0,.22);
+    max-width:660px;flex-wrap:wrap;
   }
-  .phone-inner{background:var(--green-050);border-radius:16px;padding:16px}
-  .phone-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .phone-head span{font-size:.78rem;font-weight:700;color:var(--green-900);letter-spacing:.04em}
-  .phone-head em{font-size:.7rem;color:var(--muted);font-style:normal}
-  .pcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px}
-  .pcard strong{display:block;font-size:.86rem;color:var(--ink)}
-  .pcard small{font-size:.76rem;color:var(--muted)}
-  .pcard .pts{float:right;font-size:.74rem;font-weight:700;color:var(--green-700)}
-  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-  .chip{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--green-200);color:var(--green-900)}
-
-  /* ---------- Sections ---------- */
-  section{padding:64px 0}
-  section.alt{background:var(--sand-100);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-head{max-width:66ch;margin-bottom:36px}
-  .sec-head h2{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.015em;color:var(--green-900)}
-  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.02rem}
-
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{
-    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px;box-shadow:var(--shadow);
+  .searchbar .q{display:flex;align-items:center;gap:9px;flex:1 1 180px;padding-left:14px;min-width:150px}
+  .searchbar .q svg{width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2;flex:0 0 auto}
+  .searchbar input{
+    border:0;outline:0;background:transparent;font-size:.98rem;width:100%;
+    padding:11px 0;color:var(--ink);
   }
-  .card h3{font-size:1.02rem;color:var(--green-900);margin-bottom:8px}
-  .card p{margin:0;color:var(--muted);font-size:.94rem}
-  .num{
-    width:30px;height:30px;border-radius:9px;background:var(--green-050);
-    color:var(--green-700);font-weight:700;font-size:.85rem;
-    display:grid;place-items:center;margin-bottom:14px;border:1px solid var(--green-200);
+  .searchbar input::placeholder{color:#98a5a0}
+  .searchbar select{
+    border:0;outline:0;background:transparent;font-size:.92rem;font-weight:600;
+    color:var(--ink);padding:11px 30px 11px 8px;cursor:pointer;
+    border-left:1px solid var(--line);
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235f6f68' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;background-size:11px;
+  }
+  .gsbtn{
+    width:47px;height:47px;border-radius:50%;border:0;background:var(--g700);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .gsbtn:hover{background:var(--g800)}
+  .gsbtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4}
+  .heronotes{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;color:#cfe4d8;font-size:.9rem}
+  .heronotes span{display:flex;align-items:center;gap:7px}
+  .heronotes svg{width:16px;height:16px;stroke:#8fd0ad;fill:none;stroke-width:2}
+
+  /* ================= CATEGORIES ================= */
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:-30px 0 0;position:relative;z-index:5}
+  .cat{
+    background:var(--g100);border:1px solid var(--g200);border-radius:var(--r);
+    padding:20px 8px 16px;text-align:center;text-decoration:none;color:var(--ink);
+    display:block;transition:.16s;
+  }
+  .cat:hover{background:var(--g200);transform:translateY(-3px);box-shadow:var(--sh)}
+  .cat svg{width:36px;height:36px;stroke:var(--g800);fill:none;stroke-width:1.7;margin-bottom:9px}
+  .cat b{display:block;font-size:.94rem;font-weight:700;color:var(--g900)}
+
+  /* ================= SECTIONS ================= */
+  section{padding:52px 0 0}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  .sechead h2{font-size:clamp(1.35rem,2.5vw,1.75rem);font-weight:800;color:var(--g900)}
+  .linkmore{
+    text-decoration:none;color:var(--g700);font-weight:700;font-size:.94rem;
+    display:flex;align-items:center;gap:6px;
+  }
+  .linkmore:hover{color:var(--g900)}
+  .kicker{
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--g700);background:var(--g100);
+    padding:5px 12px;border-radius:999px;margin-bottom:12px;
   }
 
-  /* ---------- Table ---------- */
-  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-  table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
-  caption{text-align:left;padding:16px 18px 0;font-size:.85rem;color:var(--muted)}
-  th,td{padding:12px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  thead th{background:var(--green-900);color:#fff;font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+  /* ================= PRODUCT GRID ================= */
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .pcard{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+    overflow:hidden;box-shadow:var(--sh);transition:.18s;display:flex;flex-direction:column;
+  }
+  .pcard:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:var(--g300)}
+  .pimg{
+    position:relative;aspect-ratio:4/3.05;overflow:hidden;
+    background:linear-gradient(150deg,#f0f4f1,#e2ece5);
+  }
+  .pimg .scene{position:absolute;inset:0}
+  .heart{
+    position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.92);border:0;display:grid;place-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.14);
+  }
+  .heart svg{width:17px;height:17px;stroke:var(--g900);fill:none;stroke-width:1.9}
+  .heart.liked svg{fill:#d9534f;stroke:#d9534f}
+  .pbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .ptitle{font-size:.95rem;font-weight:700;color:var(--ink)}
+  .pprice{font-size:1.12rem;font-weight:800;color:var(--g900);letter-spacing:-.02em}
+  .pmeta{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .pmeta svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2}
+  .ptag{
+    align-self:flex-start;margin-top:auto;font-size:.75rem;font-weight:700;
+    padding:4px 11px;border-radius:999px;background:var(--g100);color:var(--g800);
+  }
+  .ptag.amber{background:var(--amber-bg);color:var(--amber-ink)}
+
+  /* ================= COMMUNITY BAND ================= */
+  .band{
+    background:var(--cream);border:1px solid #ece5d6;border-radius:var(--rl);
+    padding:8px;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:8px;margin-top:52px;
+  }
+  .band .photo{
+    border-radius:var(--r);min-height:230px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#6f8f7a,#3d5f4c);
+  }
+  .band .photo::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(180px 140px at 30% 34%, rgba(255,214,160,.55), transparent 70%),
+      radial-gradient(200px 150px at 74% 62%, rgba(120,190,150,.45), transparent 72%);
+  }
+  .band .mid{
+    background:var(--g800);color:#fff;border-radius:var(--r);padding:32px 30px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .band .mid h3{color:#fff;font-size:1.5rem;font-weight:800;margin-bottom:12px}
+  .band .mid p{color:#cfe4d8;margin:0 0 20px;font-size:.97rem}
+  .band .btnlight{
+    align-self:flex-start;background:#fff;color:var(--g800);border:0;border-radius:999px;
+    padding:11px 22px;font-weight:700;text-decoration:none;font-size:.93rem;
+  }
+  .band .btnlight:hover{background:var(--g100)}
+  .band .facts{display:flex;flex-direction:column;gap:10px;justify-content:center;padding:8px}
+  .fact{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #ece5d6;border-radius:var(--r);padding:14px 16px}
+  .fact .fi{
+    width:34px;height:34px;border-radius:50%;background:var(--g100);flex:0 0 auto;
+    display:grid;place-items:center;
+  }
+  .fact svg{width:18px;height:18px;stroke:var(--g800);fill:none;stroke-width:1.9}
+  .fact b{display:block;font-size:.92rem;color:var(--g900);font-weight:700}
+  .fact span{font-size:.84rem;color:var(--muted);line-height:1.5}
+
+  /* ================= SELL CTA ================= */
+  .cta{
+    margin-top:22px;background:var(--g800);border-radius:var(--rl);padding:22px 28px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  }
+  .cta .mega{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center}
+  .cta .mega svg{width:40px;height:40px;stroke:#8fd0ad;fill:none;stroke-width:1.7}
+  .cta h3{color:#fff;font-size:1.3rem;font-weight:800}
+  .cta p{color:#cfe4d8;margin:4px 0 0;font-size:.92rem}
+  .cta .grow{flex:1 1 260px}
+  .btnwhite{
+    background:#fff;color:var(--g800);border:0;border-radius:999px;padding:14px 26px;
+    font-weight:800;font-size:.96rem;display:flex;align-items:center;gap:9px;text-decoration:none;
+  }
+  .btnwhite:hover{background:var(--g100)}
+
+  /* ================= INFO BLOCKS ================= */
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .ibox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+  .ibox .num{
+    width:34px;height:34px;border-radius:10px;background:var(--g100);color:var(--g800);
+    display:grid;place-items:center;font-weight:800;font-size:.92rem;margin-bottom:14px;
+  }
+  .ibox h3{font-size:1.05rem;color:var(--g900);margin-bottom:8px}
+  .ibox p{margin:0;color:var(--muted);font-size:.93rem}
+
+  /* ================= TABLE ================= */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:600px}
+  caption{text-align:left;padding:16px 20px 2px;font-size:.86rem;color:var(--muted)}
+  th,td{padding:13px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--g800);color:#fff;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
   tbody tr:last-child td{border-bottom:0}
-  tbody tr:nth-child(even){background:var(--green-050)}
-  td:first-child{font-weight:600;color:var(--green-900);white-space:nowrap}
+  tbody tr:nth-child(even){background:var(--g050)}
+  td:first-child{font-weight:700;color:var(--g900);white-space:nowrap}
 
-  /* ---------- Two column ---------- */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-  .panel h3{font-size:1.05rem;color:var(--green-900);margin-bottom:14px}
-  .panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
-  .panel li{margin-bottom:9px}
-  .panel.good{border-top:3px solid var(--green-500)}
-  .panel.risk{border-top:3px solid #c98a2e}
-  .panel.risk h3{color:#8a5a12}
+  /* ================= RISK / RESEARCH ================= */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+  .panel h3{font-size:1.08rem;color:var(--g900);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .panel ul{margin:0;padding-left:20px;color:var(--muted);font-size:.93rem}
+  .panel li{margin-bottom:10px}
+  .panel li:last-child{margin-bottom:0}
+  .panel.risk{border-top:3px solid #d9a03c}
+  .panel.risk h3{color:#8a6212}
+  .panel.good{border-top:3px solid var(--g600)}
 
-  /* ---------- Process ---------- */
-  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
-  ol.steps li{
-    counter-increment:s;position:relative;padding:20px 22px 20px 66px;
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+  .steps li{
+    counter-increment:s;position:relative;padding:18px 22px 18px 62px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
   }
-  ol.steps li::before{
-    content:counter(s);position:absolute;left:20px;top:19px;
-    width:30px;height:30px;border-radius:50%;background:var(--green-700);color:#fff;
-    display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  .steps li::before{
+    content:counter(s);position:absolute;left:20px;top:18px;width:28px;height:28px;
+    border-radius:50%;background:var(--g700);color:#fff;display:grid;place-items:center;
+    font-size:.82rem;font-weight:800;
   }
-  ol.steps strong{display:block;color:var(--green-900);margin-bottom:3px}
-  ol.steps span{color:var(--muted);font-size:.93rem}
+  .steps b{display:block;color:var(--g900);margin-bottom:2px;font-size:.97rem}
+  .steps span{color:var(--muted);font-size:.91rem}
 
-  /* ---------- Footer ---------- */
-  footer.site{background:var(--green-900);color:#cfe8dc;padding:46px 0 34px;font-size:.9rem}
-  footer.site a{color:#fff}
-  .foot-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
-  footer.site h4{color:#fff;font-size:.95rem;margin:0 0 8px}
-  footer.site p{margin:0;max-width:46ch;line-height:1.6}
-  .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);color:#9dc4b1;font-size:.82rem}
+  /* ================= FOOTER ================= */
+  footer{margin-top:58px;background:var(--g900);color:#b9d6c6;padding:48px 0 26px;font-size:.9rem}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:32px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:12px;font-weight:800}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:8px}
+  footer a{color:#b9d6c6;text-decoration:none}
+  footer a:hover{color:#fff;text-decoration:underline}
+  .flogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .flogo .glyph{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center}
+  .flogo .glyph svg{width:21px;height:21px;stroke:var(--g800);fill:none;stroke-width:1.9}
+  .flogo b{color:#fff;font-size:1.18rem;font-weight:800;letter-spacing:-.02em}
+  .socials{display:flex;gap:10px;margin-top:16px}
+  .socials a{
+    width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);
+    display:grid;place-items:center;
+  }
+  .socials a:hover{background:var(--g700)}
+  .socials svg{width:17px;height:17px;fill:#fff}
+  .sub{display:flex;gap:8px;margin-top:12px}
+  .sub input{
+    flex:1;border:0;border-radius:999px;padding:11px 16px;font-size:.9rem;outline:0;min-width:0;
+  }
+  .sub button{
+    border:0;border-radius:999px;background:var(--g600);color:#fff;padding:11px 18px;
+    font-weight:800;display:grid;place-items:center;
+  }
+  .sub button:hover{background:var(--g500)}
+  .sub button svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4}
+  .fbottom{
+    margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#8fb8a4;font-size:.84rem;
+  }
+  .fbottom .links{display:flex;gap:22px;flex-wrap:wrap}
 
+  /* ================= LANGUAGE SWITCHING ================= */
   [data-en]{display:none}
   html[data-lang="en"] [data-nl]{display:none}
   html[data-lang="en"] [data-en]{display:revert}
 
-  @media (max-width:900px){
-    .hero .grid{grid-template-columns:1fr;gap:34px}
-    .phone{margin:0 auto}
-    .cards{grid-template-columns:1fr 1fr}
-    .split{grid-template-columns:1fr}
-    nav.main{display:none}
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:1080px){
+    .grid5{grid-template-columns:repeat(3,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
   }
-  @media (max-width:560px){
-    .cards{grid-template-columns:1fr}
-    section{padding:48px 0}
-    .hero{padding:52px 0 46px}
+  @media (max-width:900px){
+    .nav{display:none}
+    .hero .inner{grid-template-columns:1fr;gap:26px}
+    .sellbubble{justify-self:start;width:140px;height:140px}
+    .band{grid-template-columns:1fr}
+    .band .photo{min-height:170px}
+    .split{grid-template-columns:1fr}
+    .info{grid-template-columns:1fr}
+    .cats{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:620px){
+    .grid5{grid-template-columns:repeat(2,1fr)}
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .fgrid{grid-template-columns:1fr}
+    .cta{padding:20px}
+    .hero .inner{padding:44px 0 38px}
   }
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="wrap bar">
-    <a class="brand" href="#top">
-      <span class="mark">DF</span>
-      <span>Doorgeefluik</span>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="wrap row">
+    <a class="logo" href="#top">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#cfe8d8" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M3 9l3-5h12l3 5"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/>
+        </svg>
+      </span>
+      <b>Doorgeefluik</b>
     </a>
-    <nav class="main">
-      <a href="#concept"><span data-nl>Concept</span><span data-en>Concept</span></a>
-      <a href="#features"><span data-nl>Functies</span><span data-en>Features</span></a>
-      <a href="#stakeholders"><span data-nl>Stakeholders</span><span data-en>Stakeholders</span></a>
-      <a href="#impact"><span data-nl>Impact</span><span data-en>Impact</span></a>
-      <a href="#risks"><span data-nl>Risico's</span><span data-en>Risks</span></a>
-      <a href="#research"><span data-nl>Onderzoek</span><span data-en>Research</span></a>
+    <nav class="nav">
+      <a href="#top" class="on"><span data-nl>Home</span><span data-en>Home</span></a>
+      <a href="#categorieen"><span data-nl>Categorieën</span><span data-en>Categories</span></a>
+      <a href="#over"><span data-nl>Over ons</span><span data-en>About us</span></a>
+      <a href="#community"><span data-nl>Community</span><span data-en>Community</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Taal / Language">
-      <button type="button" id="btn-nl" aria-pressed="true">NL</button>
-      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    <div class="tools">
+      <button class="locbtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14523a" stroke-width="2.1">
+          <path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>
+        </svg>
+        Leeuwarden
+        <svg width="11" height="7" viewBox="0 0 12 8" fill="none" stroke="#5f6f68" stroke-width="2">
+          <path d="M1 1l5 5 5-5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="lang" role="group" aria-label="Taal / Language">
+        <button type="button" id="btn-nl" aria-pressed="true">NL</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icobtn" type="button" aria-label="Meldingen">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="dot"></span>
+      </button>
+      <button class="icobtn" type="button" aria-label="Profiel">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="top">
+
+  <!-- ============ HERO ============ -->
   <div class="hero">
-    <div class="wrap grid">
+    <div class="hero-bg"></div>
+    <div class="hero-room"></div>
+    <div class="wrap inner">
       <div>
-        <span class="eyebrow" data-nl>Design challenge · NHL Stenden · BEH</span>
-        <span class="eyebrow" data-en>Design challenge · NHL Stenden · BEH</span>
-        <h1 data-nl>Spullen een tweede leven geven, in je eigen studentenstad.</h1>
-        <h1 data-en>Giving things a second life, in your own student city.</h1>
-        <p class="lead" data-nl>Doorgeefluik is een app waarmee studenten in Leeuwarden tweedehands meubels, kleding, boeken en keukengerei kopen, verkopen en doorgeven. Lokaal ophalen in plaats van verzenden, met een loyaliteitsprogramma dat jou en lokale ondernemers voordeel oplevert.</p>
-        <p class="lead" data-en>Doorgeefluik is an app that lets students in Leeuwarden buy, sell and pass on second-hand furniture, clothing, books and kitchen equipment. Local pickup instead of shipping, with a loyalty programme that benefits both you and local businesses.</p>
-        <div class="actions">
-          <a class="btn primary" href="#concept"><span data-nl>Ontdek het concept</span><span data-en>Explore the concept</span></a>
-          <a class="btn ghost" href="#research"><span data-nl>Bekijk het onderzoek</span><span data-en>See the research</span></a>
+        <h1 data-nl>Tweedehands spullen, eerste kans voor jou!</h1>
+        <h1 data-en>Second-hand things, a first chance for you!</h1>
+        <p class="sub" data-nl>Koop en verkoop tweedehands spullen van en voor studenten, in jouw stad.</p>
+        <p class="sub" data-en>Buy and sell second-hand things from and for students, in your own city.</p>
+
+        <form class="searchbar" onsubmit="return false">
+          <label class="q">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" data-ph-nl="Wat zoek je?" data-ph-en="What are you looking for?" placeholder="Wat zoek je?">
+          </label>
+          <select aria-label="Categorie">
+            <option data-nl>Alle categorieën</option>
+            <option data-nl>Meubels</option>
+            <option data-nl>Kleding</option>
+            <option data-nl>Studieboeken</option>
+            <option data-nl>Fietsen</option>
+            <option data-nl>Overige spullen</option>
+            <option data-en>All categories</option>
+            <option data-en>Furniture</option>
+            <option data-en>Clothing</option>
+            <option data-en>Study books</option>
+            <option data-en>Bicycles</option>
+            <option data-en>Other items</option>
+          </select>
+          <button class="gsbtn" type="submit" aria-label="Zoeken">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          </button>
+        </form>
+
+        <div class="heronotes">
+          <span>
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <b data-nl>Leeuwarden</b><b data-en>Leeuwarden</b>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            <span data-nl>Alleen voor studenten</span><span data-en>Students only</span>
+          </span>
         </div>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="phone-inner">
-          <div class="phone-head">
-            <span>DOORGEEFLUIK</span>
-            <em>Leeuwarden</em>
-          </div>
-          <div class="chips">
-            <span class="chip">Meubels</span>
-            <span class="chip">Kleding</span>
-            <span class="chip">Boeken</span>
-            <span class="chip">Keuken</span>
-          </div>
-          <div class="pcard"><span class="pts">+45</span><strong>Bureau, 120 × 60 cm</strong><small>€35 · 1,2 km · ophalen</small></div>
-          <div class="pcard"><span class="pts">+20</span><strong>Stoel (set van 2)</strong><small>€25 · 800 m · ophalen</small></div>
-          <div class="pcard"><span class="pts">+60</span><strong>Kledingrek</strong><small>€15 · 2,4 km · ophalen</small></div>
-        </div>
+
+      <div class="sellbubble">
+        <strong data-nl>Verkopen?</strong><strong data-en>Selling?</strong>
+        <span data-nl>Dat kan ook!</span><span data-en>You can do that too!</span>
+        <div class="arw">→</div>
       </div>
     </div>
   </div>
 
-  <!-- CONCEPT -->
-  <section id="concept">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Het concept</h2>
-        <h2 data-en>The concept</h2>
-        <p data-nl>Doorgeefluik is een digitaal platform voor Nederlandse en internationale studenten om tweedehands producten te kopen en verkopen binnen hun eigen studentenstad. Het concept maakt tweedehands shoppen betaalbaar en toegankelijk, stimuleert hergebruik en versterkt de lokale studentengemeenschap.</p>
-        <p data-en>Doorgeefluik is a digital marketplace for Dutch and international students to buy and sell second-hand products within their own student city. The concept makes second-hand shopping affordable and accessible while encouraging reuse and strengthening the local student community.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <div class="num">1</div>
-          <h3 data-nl>Kopen, verkopen, doorgeven</h3>
-          <h3 data-en>Buy, sell, pass on</h3>
-          <p data-nl>Een marktplaats waar studenten spullen die ze niet meer gebruiken doorverkopen aan medestudenten — meubels, kleding, boeken en keukengerei. Een product krijgt zo een tweede of derde leven.</p>
-          <p data-en>A marketplace where students resell the things they no longer use to fellow students — furniture, clothing, books and kitchen equipment. A product gets a second or third life.</p>
-        </div>
-        <div class="card">
-          <div class="num">2</div>
-          <h3 data-nl>Lokaal ophalen</h3>
-          <h3 data-en>Local pickup</h3>
-          <p data-nl>Ophalen bij de verkoper, op de fiets of lopend. Studenten wonen in dezelfde stad, dus er is geen verzendbedrijf nodig. Dat scheelt verzendkosten, verpakking en uitstoot.</p>
-          <p data-en>Collect the item from the seller, by bike or on foot. Students live in the same city, so no courier is needed. That saves shipping costs, packaging and emissions.</p>
-        </div>
-        <div class="card">
-          <div class="num">3</div>
-          <h3 data-nl>Loyaliteitspunten</h3>
-          <h3 data-en>Loyalty points</h3>
-          <p data-nl>Punten verdienen door eerlijk te handelen, te verkopen en te kopen. Met die punten krijg je korting bij lokale winkels en op het jaarlijkse studentenevenement.</p>
-          <p data-en>Earn points through honest trading, selling and buying. Those points give you discounts at local shops and at the annual student event.</p>
-        </div>
-      </div>
+  <!-- ============ CATEGORIES ============ -->
+  <div class="wrap">
+    <div class="cats" id="categorieen">
+      <a class="cat" href="#populair">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M6 18v2M18 18v2"/></svg>
+        <b data-nl>Meubels</b><b data-en>Furniture</b>
+      </a>
+      <a class="cat" href="#populair">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 .7-3.6 3.5.9 5-4.3-2.4-4.3 2.4.9-5L5 8.7l5-.7z"/></svg>
+        <b data-nl>Kleding</b><b data-en>Clothing</b>
+      </a>
+      <a class="cat" href="#populair">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.4-4.6-1.7-7-1v13c2.4-.7 5-.4 7 1 2-1.4 4.6-1.7 7-1V5c-2.4-.7-5-.4-7 1z"/><path d="M12 6v13"/></svg>
+        <b data-nl>Studieboeken</b><b data-en>Study books</b>
+      </a>
+      <a class="cat" href="#populair">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.6"/><circle cx="18.5" cy="17" r="2.6"/><path d="M8.1 17h7.8M5.5 17l1.4-8h5l2.4 5.6"/><path d="M13 6h3.5l2 5.4"/></svg>
+        <b data-nl>Fietsen</b><b data-en>Bicycles</b>
+      </a>
+      <a class="cat" href="#populair">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        <b data-nl>Overige spullen</b><b data-en>Other items</b>
+      </a>
     </div>
-  </section>
+  </div>
 
-  <!-- FEATURES -->
-  <section id="features" class="alt">
+  <!-- ============ POPULAR ITEMS ============ -->
+  <section id="populair">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Wat de app doet</h2>
-        <h2 data-en>What the app does</h2>
-        <p data-nl>De voorgestelde functies komen uit de interviews met tweedehandsbusinesses in Leeuwarden (LOOOP, Omrin Estafette, De Plek en Appel &amp; Ei) en uit de gesprekken met potentiële gebruikers.</p>
-        <p data-en>The proposed features come from interviews with second-hand businesses in Leeuwarden (LOOOP, Omrin Estafette, De Plek and Appel &amp; Ei) and from conversations with potential users.</p>
+      <div class="sechead">
+        <h2 data-nl>Populaire items in Leeuwarden</h2>
+        <h2 data-en>Popular items in Leeuwarden</h2>
+        <a class="linkmore" href="#populair"><span data-nl>Toon alles</span><span data-en>Show all</span> →</a>
       </div>
-      <div class="cards">
-        <div class="card">
-          <h3 data-nl>Geverifieerde studentenaccounts</h3>
-          <h3 data-en>Verified student accounts</h3>
-          <p data-nl>Verificatie van de studentenstatus en reviews, zodat kopers en verkopers weten met wie ze te maken hebben.</p>
-          <p data-en>Verification of student status plus reviews, so buyers and sellers know who they are dealing with.</p>
-        </div>
-        <div class="card">
-          <h3 data-nl>Filters en chat</h3>
-          <h3 data-en>Filters and chat</h3>
-          <p data-nl>Zoeken op categorie, afstand en prijs, met een chatfunctie om een ophaalmoment af te spreken.</p>
-          <p data-en>Search by category, distance and price, with a chat function to arrange a pickup time.</p>
-        </div>
-        <div class="card">
-          <h3 data-nl>Verhuis-sectie</h3>
-          <h3 data-en>Moving-in / moving-out section</h3>
-          <p data-nl>Een aparte sectie voor studenten die verhuizen of hun studie afronden en hun inboedel niet mee kunnen nemen.</p>
-          <p data-en>A dedicated section for students who are moving or finishing their studies and cannot take their belongings with them.</p>
-        </div>
-        <div class="card">
-          <h3 data-nl>Veilige betalingen</h3>
-          <h3 data-en>Secure payments</h3>
-          <p data-nl>Een veilige betaaloplossing met transparante kosten, zodat een transactie betrouwbaar voelt voor beide partijen.</p>
-          <p data-en>A secure payment solution with transparent fees, so a transaction feels reliable for both sides.</p>
-        </div>
-        <div class="card">
-          <h3 data-nl>Kwaliteit en duidelijke foto's</h3>
-          <h3 data-en>Quality and clear photos</h3>
-          <p data-nl>Verkopers geven de staat, het materiaal en duidelijke foto's van een product, zodat kopers een goede keuze kunnen maken zonder het item eerst aan te raken.</p>
-          <p data-en>Sellers provide the condition, material and clear photos of an item, so buyers can make a good decision without touching it first.</p>
-        </div>
-        <div class="card">
-          <h3 data-nl>Nederlands en Engels</h3>
-          <h3 data-en>Dutch and English</h3>
-          <p data-nl>De app is beschikbaar in beide talen, zodat internationale studenten het platform net zo makkelijk begrijpen.</p>
-          <p data-en>The app is available in both languages, so international students understand the platform just as easily.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- STAKEHOLDERS -->
-  <section id="stakeholders">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Stakeholders en hun plek</h2>
-        <h2 data-en>Stakeholders and where they sit</h2>
-        <p data-nl>Stakeholders zijn verdeeld op basis van hoeveel invloed ze hebben op Doorgeefluik (power) en hoeveel belang ze erbij hebben (interest), volgens de stakeholderbenadering van Freeman (1984).</p>
-        <p data-en>Stakeholders are mapped by how much influence they have over Doorgeefluik (power) and how much they have at stake (interest), following Freeman's (1984) stakeholder approach.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <caption data-nl>Power/Interest-matrix — strategie per groep</caption>
-          <caption data-en>Power/Interest matrix — strategy per group</caption>
-          <thead>
-            <tr>
-              <th data-nl>Positie</th><th data-en>Position</th>
-              <th data-nl>Strategie</th><th data-en>Strategy</th>
-              <th data-nl>Stakeholders</th><th data-en>Stakeholders</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-nl>Veel macht / veel belang</td><td data-en>High power / high interest</td>
-              <td data-nl>Nauw betrekken</td><td data-en>Manage closely</td>
-              <td data-nl>Studenten (kopers en verkopers), studentenverenigingen</td>
-              <td data-en>Students (buyers and sellers), student associations</td>
-            </tr>
-            <tr>
-              <td data-nl>Veel macht / weinig belang</td><td data-en>High power / low interest</td>
-              <td data-nl>Tevreden houden</td><td data-en>Keep satisfied</td>
-              <td data-nl>Universiteiten, adverteerders</td>
-              <td data-en>Universities, advertisers</td>
-            </tr>
-            <tr>
-              <td data-nl>Weinig macht / veel belang</td><td data-en>Low power / high interest</td>
-              <td data-nl>Geïnformeerd houden</td><td data-en>Keep informed</td>
-              <td data-nl>Lokale ondernemers, studentengemeenschap, het milieu, toekomstige generaties</td>
-              <td data-en>Local businesses, student community, the environment, future generations</td>
-            </tr>
-            <tr>
-              <td data-nl>Weinig macht / weinig belang</td><td data-en>Low power / low interest</td>
-              <td data-nl>Monitoren</td><td data-en>Monitor</td>
-              <td data-nl>Afvalverwerkingsbedrijven</td>
-              <td data-en>Waste management companies</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <div class="grid5">
+        <!-- 1 Bed -->
+        <article class="pcard">
+          <div class="pimg">
+            <div class="scene" style="background:linear-gradient(165deg,#efe7dc,#d9cfc0)"></div>
+            <div class="scene" style="background:linear-gradient(0deg,#c8baa6 0 34%,transparent 34%),radial-gradient(90px 46px at 50% 32%,#fff,transparent 72%)"></div>
+            <div class="scene" style="background:linear-gradient(90deg,transparent 0 12%,#c3b3a0 12% 88%,transparent 88%)"></div>
+            <button class="heart" type="button" aria-label="Bewaren"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="pbody">
+            <div class="ptitle" data-nl>Bed met matras</div><div class="ptitle" data-en>Bed with mattress</div>
+            <div class="pprice">€ 75,00</div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/></svg>
+              Leeuwarden
+            </div>
+            <span class="ptag" data-nl>Meubels</span><span class="ptag" data-en>Furniture</span>
+          </div>
+        </article>
 
-  <!-- IMPACT -->
-  <section id="impact" class="alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Waarde voor wie meedoet</h2>
-        <h2 data-en>Value for everyone involved</h2>
-        <p data-nl>De waarde ontstaat door samenwerking met studenten, lokale ondernemers, universiteiten en studentenverenigingen — economisch, sociaal en ecologisch.</p>
-        <p data-en>The value is created by working together with students, local businesses, universities and student associations — economically, socially and environmentally.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-nl>Soort waarde</th><th data-en>Type of value</th>
-              <th data-nl>Wie profiteert</th><th data-en>Who benefits</th>
-              <th data-nl>Hoe</th><th data-en>How</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-nl>Economisch</td><td data-en>Economic</td>
-              <td data-nl>Studenten</td><td data-en>Students</td>
-              <td data-nl>Verkopers verdienen aan spullen die ze niet meer gebruiken, kopers betalen minder dan nieuwprijs.</td>
-              <td data-en>Sellers earn from items they no longer use, buyers pay less than the price of new.</td>
-            </tr>
-            <tr>
-              <td data-nl>Economisch</td><td data-en>Economic</td>
-              <td data-nl>Lokale ondernemers</td><td data-en>Local businesses</td>
-              <td data-nl>Het loyaliteitsprogramma trekt nieuwe klanten naar winkels en horeca in de stad.</td>
-              <td data-en>The loyalty programme brings new customers to shops and hospitality in the city.</td>
-            </tr>
-            <tr>
-              <td data-nl>Sociaal</td><td data-en>Social</td>
-              <td data-nl>Studenten en verenigingen</td><td data-en>Students and associations</td>
-              <td data-nl>Een jaarlijks studentenevenement en het platform zelf brengen studenten samen.</td>
-              <td data-en>An annual student event and the platform itself bring students together.</td>
-            </tr>
-            <tr>
-              <td data-nl>Sociaal</td><td data-en>Social</td>
-              <td data-nl>Universiteiten</td><td data-en>Universities</td>
-              <td data-nl>Zij kunnen het platform onder studenten promoten en duurzame consumptie stimuleren.</td>
-              <td data-en>They can promote the platform among students and encourage sustainable consumption.</td>
-            </tr>
-            <tr>
-              <td data-nl>Ecologisch</td><td data-en>Environmental</td>
-              <td data-nl>Het milieu</td><td data-en>The environment</td>
-              <td data-nl>Hergebruik vermindert afval, en lokaal ophalen vermindert verzendkosten en verpakking.</td>
-              <td data-en>Reuse reduces waste, and local pickup cuts shipping costs and packaging.</td>
-            </tr>
-            <tr>
-              <td data-nl>Ecologisch</td><td data-en>Environmental</td>
-              <td data-nl>Toekomstige generaties</td><td data-en>Future generations</td>
-              <td data-nl>Duurzamere consumptie draagt bij aan een schonere leefomgeving.</td>
-              <td data-en>More sustainable consumption contributes to a cleaner living environment.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+        <!-- 2 Hoodie -->
+        <article class="pcard">
+          <div class="pimg">
+            <div class="scene" style="background:linear-gradient(160deg,#f4efe6,#ded3c2)"></div>
+            <div class="scene" style="background:radial-gradient(60px 74px at 50% 46%,#fdfcfa,transparent 72%);clip-path:polygon(34% 14%,44% 20%,56% 20%,66% 14%,94% 34%,84% 60%,80% 96%,20% 96%,16% 60%,6% 34%)"></div>
+            <button class="heart" type="button" aria-label="Bewaren"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="pbody">
+            <div class="ptitle">Nike hoodie (M)</div>
+            <div class="pprice">€ 25,00</div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/></svg>
+              Leeuwarden
+            </div>
+            <span class="ptag" data-nl>Kleding</span><span class="ptag" data-en>Clothing</span>
+          </div>
+        </article>
 
-  <!-- RISKS -->
-  <section id="risks">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Waar het mis kan gaan</h2>
-        <h2 data-en>Where it can go wrong</h2>
-        <p data-nl>Waarde kan ook worden afgebroken (value co-destruction). Als deze risico's niet goed worden ondervangen, verliest de gebruiker vertrouwen in het platform.</p>
-        <p data-en>Value can also be destroyed (value co-destruction). If these risks are not handled well, users lose trust in the platform.</p>
-      </div>
-      <div class="split">
-        <div class="panel risk">
-          <h3 data-nl>Risico's</h3>
-          <h3 data-en>Risks</h3>
-          <ul>
-            <li data-nl><strong>Nepverkopers en -kopers.</strong> Mensen die verificatie omzeilen en producten aanbieden die niet bestaan.</li>
-            <li data-en><strong>Fake sellers and buyers.</strong> People who bypass verification and offer products that do not exist.</li>
-            <li data-nl><strong>Producten van slechte kwaliteit.</strong> Een item dat niet aan de verwachting voldoet, of onderdelen mist.</li>
-            <li data-en><strong>Poor quality products.</strong> An item that does not meet expectations, or is missing parts.</li>
-            <li data-nl><strong>Privacy en persoonsgegevens.</strong> Registratie, locatie en verificatie vragen data; een datalek kost vertrouwen.</li>
-            <li data-en><strong>Privacy and personal data.</strong> Registration, location and verification require data; a data breach costs trust.</li>
-          </ul>
-        </div>
-        <div class="panel good">
-          <h3 data-nl>Hoe we dat aanpakken</h3>
-          <h3 data-en>How we address it</h3>
-          <ul>
-            <li data-nl>Verificatie van de studentenstatus en zichtbare reviews, zodat een profiel te controleren is vóór contact.</li>
-            <li data-en>Verification of student status and visible reviews, so a profile can be checked before contact.</li>
-            <li data-nl>Duidelijke eisen aan foto's en productbeschrijvingen; kwaliteit boven kwantiteit, naar het voorbeeld van De Plek.</li>
-            <li data-en>Clear requirements for photos and product descriptions; quality over quantity, following De Plek's example.</li>
-            <li data-nl>Zo min mogelijk persoonsgegevens verzamelen en transparant zijn over wat er wel nodig is.</li>
-            <li data-en>Collect as little personal data as possible and be transparent about what is genuinely needed.</li>
-            <li data-nl>Twee partijen die elkaar lokaal ontmoeten, in plaats van een anonieme verzending.</li>
-            <li data-en>Two parties who meet locally, instead of an anonymous shipment.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- 3 Books -->
+        <article class="pcard">
+          <div class="pimg">
+            <div class="scene" style="background:linear-gradient(160deg,#eef1ee,#dbe3dd)"></div>
+            <div class="scene" style="background:repeating-linear-gradient(0deg,#2f7d4f 0 12px,#1f5e3a 12px 26px);top:44%;left:12%;right:12%;bottom:12%;border-radius:3px"></div>
+            <div class="scene" style="background:repeating-linear-gradient(0deg,#356fa8 0 11px,#274f7c 11px 24px);top:34%;left:18%;right:18%;bottom:44%;border-radius:3px;transform:rotate(-2deg)"></div>
+            <button class="heart" type="button" aria-label="Bewaren"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="pbody">
+            <div class="ptitle" data-nl>Biologie studieboeken</div><div class="ptitle" data-en>Biology study books</div>
+            <div class="pprice">€ 15,00</div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/></svg>
+              Leeuwarden
+            </div>
+            <span class="ptag" data-nl>Studieboeken</span><span class="ptag" data-en>Study books</span>
+          </div>
+        </article>
 
-  <!-- RESEARCH -->
-  <section id="research" class="alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-nl>Hoe we dit getest hebben</h2>
-        <h2 data-en>How we tested this</h2>
-        <p data-nl>Een eerste enquête onder 46 respondenten bracht mogelijke drempels in kaart: verzendkosten, levertijden, onbetrouwbare verkopers en vervoersproblemen. Daarna zijn semi-gestructureerde interviews met prototype-taken opgezet om te begrijpen waaróm die drempels er zijn. De voorlopige enquêteresultaten zijn achtergrond, niet het hoofdbewijs.</p>
-        <p data-en>A first survey of 46 respondents identified possible barriers: shipping costs, delivery times, unreliable sellers and transport difficulties. Semi-structured interviews with prototype tasks were then set up to understand why those barriers exist. The preliminary survey results are background, not the main evidence.</p>
+        <!-- 4 Bike -->
+        <article class="pcard">
+          <div class="pimg">
+            <div class="scene" style="background:linear-gradient(160deg,#f0e9e0,#ddd2c4)"></div>
+            <div class="scene" style="background:radial-gradient(38px 38px at 30% 66%,transparent 96%,#4a4038 97%),radial-gradient(38px 38px at 70% 66%,transparent 96%,#4a4038 97%)"></div>
+            <div class="scene" style="background:linear-gradient(20deg,transparent 46%,#4a4038 46% 49%,transparent 49%),linear-gradient(-24deg,transparent 48%,#4a4038 48% 51%,transparent 51%);top:34%;left:22%;right:22%;height:34%"></div>
+            <button class="heart" type="button" aria-label="Bewaren"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="pbody">
+            <div class="ptitle" data-nl>Gazelle fiets</div><div class="ptitle" data-en>Gazelle bicycle</div>
+            <div class="pprice">€ 120,00</div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/></svg>
+              Leeuwarden
+            </div>
+            <span class="ptag" data-nl>Fietsen</span><span class="ptag" data-en>Bicycles</span>
+          </div>
+        </article>
+
+        <!-- 5 Lamp -->
+        <article class="pcard">
+          <div class="pimg">
+            <div class="scene" style="background:linear-gradient(180deg,#2c2a26,#4a4238)"></div>
+            <div class="scene" style="background:radial-gradient(120px 100px at 50% 44%,rgba(255,205,120,.85),transparent 72%)"></div>
+            <div class="scene" style="background:linear-gradient(0deg,#2c2a26 0 22%,transparent 22%)"></div>
+            <button class="heart" type="button" aria-label="Bewaren"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="pbody">
+            <div class="ptitle" data-nl>Vloerlamp</div><div class="ptitle" data-en>Floor lamp</div>
+            <div class="pprice">€ 20,00</div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/></svg>
+              Leeuwarden
+            </div>
+            <span class="ptag amber" data-nl>Overige</span><span class="ptag amber" data-en>Other</span>
+          </div>
+        </article>
       </div>
-      <div class="cards" style="grid-template-columns:1fr 1fr">
-        <div class="card">
-          <h3 data-nl>Onderzoeksvraag</h3>
-          <h3 data-en>Research question</h3>
-          <p data-nl>Hoe kan het Doorgeefluik-prototype worden verbeterd om beter aan te sluiten op de behoeften en verwachtingen van studenten in Leeuwarden?</p>
-          <p data-en>How can the Doorgeefluik prototype be improved to better meet the needs and expectations of students living in Leeuwarden?</p>
+
+      <!-- ============ COMMUNITY BAND ============ -->
+      <div class="band" id="community">
+        <div class="photo"></div>
+        <div class="mid">
+          <h3 data-nl>Spullen doorgeven brengt ons samen.</h3>
+          <h3 data-en>Passing things on brings us together.</h3>
+          <p data-nl>Doorgeefluik is meer dan een marktplaats. Het is een community van studenten, voor studenten. Duurzaam, lokaal en makkelijk.</p>
+          <p data-en>Doorgeefluik is more than a marketplace. It is a community of students, for students. Sustainable, local and easy.</p>
+          <a class="btnlight" href="#over"><span data-nl>Meer over ons →</span><span data-en>More about us →</span></a>
         </div>
-        <div class="card">
-          <h3 data-nl>Aanpak</h3>
-          <h3 data-en>Approach</h3>
-          <p data-nl>Criteriumgerichte purposive sampling, tien studenten van 18 jaar en ouder die in Leeuwarden studeren en op zichzelf wonen. Semi-gestructureerde interviews van 25–35 minuten met drie prototype-taken: kopen, verkopen en vertrouwen controleren. Analyse volgens de thematische methode van Braun en Clarke (2006).</p>
-          <p data-en>Criterion-based purposive sampling, ten students aged 18 or over who study in Leeuwarden and live independently. Semi-structured interviews of 25–35 minutes with three prototype tasks: buying, selling and checking trust. Analysis following Braun and Clarke's (2006) thematic method.</p>
+        <div class="facts">
+          <div class="fact">
+            <span class="fi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-8 4-15 14-16 0 10-5 15-11 15"/><path d="M5 20c3-4 6-6 9-7"/></svg></span>
+            <div>
+              <b data-nl>Duurzaam</b><b data-en>Sustainable</b>
+              <span data-nl>Geeft spullen een tweede leven en help het milieu.</span>
+              <span data-en>Give things a second life and help the environment.</span>
+            </div>
+          </div>
+          <div class="fact">
+            <span class="fi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a3 3 0 00-3-3H7a3 3 0 00-3 3v2"/><circle cx="10.5" cy="8" r="3.4"/><path d="M21 20v-1.6a3 3 0 00-2.3-2.9"/><path d="M15.5 5a3.4 3.4 0 010 6.4"/></svg></span>
+            <div>
+              <b data-nl>Lokaal</b><b data-en>Local</b>
+              <span data-nl>Alleen ophalen in jouw stad. Geen verzendkosten.</span>
+              <span data-en>Pickup in your city only. No shipping costs.</span>
+            </div>
+          </div>
+          <div class="fact">
+            <span class="fi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div>
+              <b data-nl>Veilig</b><b data-en>Safe</b>
+              <span data-nl>Met studentenverificatie en betrouwbare gebruikers.</span>
+              <span data-en>With student verification and reliable users.</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div style="margin-top:30px">
-        <h3 style="color:var(--green-900);margin-bottom:16px" data-nl>Planning</h3>
-        <h3 style="color:var(--green-900);margin-bottom:16px" data-en>Timeline</h3>
+
+      <!-- ============ SELL CTA ============ -->
+      <div class="cta">
+        <span class="mega">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l12-6v14L3 13z"/><path d="M15 8h3a3 3 0 010 6h-3"/><path d="M6 13v5a2 2 0 004 0v-3"/></svg>
+        </span>
+        <div class="grow">
+          <h3 data-nl>Verkopen?</h3><h3 data-en>Selling?</h3>
+          <p data-nl>Maak snel een account aan en geef je spullen een tweede leven.</p>
+          <p data-en>Quickly create an account and give your things a second life.</p>
+        </div>
+        <a class="btnwhite" href="#over"><span data-nl>Start met verkopen</span><span data-en>Start selling</span> →</a>
+      </div>
+
+      <!-- ============ CONCEPT ============ -->
+      <section id="over">
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Over ons</span><span class="kicker" data-en>About us</span>
+            <h2 data-nl>Waarom Doorgeefluik?</h2>
+            <h2 data-en>Why Doorgeefluik?</h2>
+          </div>
+        </div>
+        <div class="info">
+          <div class="ibox">
+            <div class="num">1</div>
+            <h3 data-nl>Kopen, verkopen, doorgeven</h3>
+            <h3 data-en>Buy, sell, pass on</h3>
+            <p data-nl>Een marktplaats waar studenten meubels, kleding, studieboeken en keukengerei doorverkopen aan medestudenten. Elk product krijgt een tweede of derde leven.</p>
+            <p data-en>A marketplace where students resell furniture, clothing, study books and kitchen equipment to fellow students. Every product gets a second or third life.</p>
+          </div>
+          <div class="ibox">
+            <div class="num">2</div>
+            <h3 data-nl>Alleen ophalen, geen verzending</h3>
+            <h3 data-en>Pickup only, no shipping</h3>
+            <p data-nl>Studenten wonen in dezelfde stad, dus je haalt je aankoop op bij de verkoper, op de fiets of lopend. Dat scheelt verzendkosten, verpakking en uitstoot.</p>
+            <p data-en>Students live in the same city, so you collect your purchase from the seller, by bike or on foot. That saves shipping costs, packaging and emissions.</p>
+          </div>
+          <div class="ibox">
+            <div class="num">3</div>
+            <h3 data-nl>Loyaliteitspunten</h3>
+            <h3 data-en>Loyalty points</h3>
+            <p data-nl>Punten verdienen door eerlijk te handelen, te verkopen en te kopen. Met die punten krijg je korting bij lokale winkels en op het jaarlijkse studentenevenement.</p>
+            <p data-en>Earn points through honest trading, selling and buying. Those points give you discounts at local shops and at the annual student event.</p>
+          </div>
+          <div class="ibox">
+            <div class="num">4</div>
+            <h3 data-nl>Geverifieerde accounts</h3>
+            <h3 data-en>Verified accounts</h3>
+            <p data-nl>Verificatie van de studentenstatus en zichtbare reviews, zodat je weet met wie je te maken hebt voordat je contact opneemt.</p>
+            <p data-en>Verification of student status and visible reviews, so you know who you are dealing with before you make contact.</p>
+          </div>
+          <div class="ibox">
+            <div class="num">5</div>
+            <h3 data-nl>Verhuis-sectie</h3>
+            <h3 data-en>Moving-out section</h3>
+            <p data-nl>Een aparte sectie voor studenten die verhuizen of hun studie afronden en hun inboedel niet kunnen meenemen naar huis.</p>
+            <p data-en>A dedicated section for students who are moving or finishing their studies and cannot take their furniture home.</p>
+          </div>
+          <div class="ibox">
+            <div class="num">6</div>
+            <h3 data-nl>Nederlands en Engels</h3>
+            <h3 data-en>Dutch and English</h3>
+            <p data-nl>Het platform is in beide talen beschikbaar, zodat internationale studenten het net zo makkelijk begrijpen.</p>
+            <p data-en>The platform is available in both languages, so international students understand it just as easily.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STAKEHOLDERS ============ -->
+      <section>
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Stakeholders</span><span class="kicker" data-en>Stakeholders</span>
+            <h2 data-nl>Wie er meedoen en waarom</h2>
+            <h2 data-en>Who is involved and why</h2>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <caption data-nl>Power/Interest-matrix — strategie per groep (Freeman, 1984)</caption>
+            <caption data-en>Power/Interest matrix — strategy per group (Freeman, 1984)</caption>
+            <thead>
+              <tr>
+                <th data-nl>Positie</th><th data-en>Position</th>
+                <th data-nl>Strategie</th><th data-en>Strategy</th>
+                <th data-nl>Stakeholders</th><th data-en>Stakeholders</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-nl>Veel macht / veel belang</td><td data-en>High power / high interest</td>
+                <td data-nl>Nauw betrekken</td><td data-en>Manage closely</td>
+                <td data-nl>Studenten (kopers en verkopers), studentenverenigingen</td>
+                <td data-en>Students (buyers and sellers), student associations</td>
+              </tr>
+              <tr>
+                <td data-nl>Veel macht / weinig belang</td><td data-en>High power / low interest</td>
+                <td data-nl>Tevreden houden</td><td data-en>Keep satisfied</td>
+                <td data-nl>Universiteiten, adverteerders</td>
+                <td data-en>Universities, advertisers</td>
+              </tr>
+              <tr>
+                <td data-nl>Weinig macht / veel belang</td><td data-en>Low power / high interest</td>
+                <td data-nl>Geïnformeerd houden</td><td data-en>Keep informed</td>
+                <td data-nl>Lokale ondernemers, studentengemeenschap, het milieu, toekomstige generaties</td>
+                <td data-en>Local businesses, student community, the environment, future generations</td>
+              </tr>
+              <tr>
+                <td data-nl>Weinig macht / weinig belang</td><td data-en>Low power / low interest</td>
+                <td data-nl>Monitoren</td><td data-en>Monitor</td>
+                <td data-nl>Afvalverwerkingsbedrijven</td>
+                <td data-en>Waste management companies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ VALUE ============ -->
+      <section>
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Impact</span><span class="kicker" data-en>Impact</span>
+            <h2 data-nl>Waarde voor wie meedoet</h2>
+            <h2 data-en>Value for everyone involved</h2>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-nl>Soort waarde</th><th data-en>Type of value</th>
+                <th data-nl>Wie profiteert</th><th data-en>Who benefits</th>
+                <th data-nl>Hoe</th><th data-en>How</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-nl>Economisch</td><td data-en>Economic</td>
+                <td data-nl>Studenten</td><td data-en>Students</td>
+                <td data-nl>Verkopers verdienen aan spullen die ze niet meer gebruiken, kopers betalen minder dan de nieuwprijs.</td>
+                <td data-en>Sellers earn from items they no longer use, buyers pay less than the price of new.</td>
+              </tr>
+              <tr>
+                <td data-nl>Economisch</td><td data-en>Economic</td>
+                <td data-nl>Lokale ondernemers</td><td data-en>Local businesses</td>
+                <td data-nl>Het loyaliteitsprogramma trekt nieuwe klanten naar winkels en horeca in de stad.</td>
+                <td data-en>The loyalty programme brings new customers to shops and hospitality in the city.</td>
+              </tr>
+              <tr>
+                <td data-nl>Sociaal</td><td data-en>Social</td>
+                <td data-nl>Studenten en verenigingen</td><td data-en>Students and associations</td>
+                <td data-nl>Een jaarlijks studentenevenement en het platform zelf brengen studenten samen.</td>
+                <td data-en>An annual student event and the platform itself bring students together.</td>
+              </tr>
+              <tr>
+                <td data-nl>Sociaal</td><td data-en>Social</td>
+                <td data-nl>Universiteiten</td><td data-en>Universities</td>
+                <td data-nl>Zij kunnen het platform onder studenten promoten en duurzame consumptie stimuleren.</td>
+                <td data-en>They can promote the platform among students and encourage sustainable consumption.</td>
+              </tr>
+              <tr>
+                <td data-nl>Ecologisch</td><td data-en>Environmental</td>
+                <td data-nl>Het milieu</td><td data-en>The environment</td>
+                <td data-nl>Hergebruik vermindert afval, en lokaal ophalen vermindert verzendkosten en verpakking.</td>
+                <td data-en>Reuse reduces waste, and local pickup cuts shipping costs and packaging.</td>
+              </tr>
+              <tr>
+                <td data-nl>Ecologisch</td><td data-en>Environmental</td>
+                <td data-nl>Toekomstige generaties</td><td data-en>Future generations</td>
+                <td data-nl>Duurzamere consumptie draagt bij aan een schonere leefomgeving.</td>
+                <td data-en>More sustainable consumption contributes to a cleaner living environment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ RISKS ============ -->
+      <section>
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Risico's</span><span class="kicker" data-en>Risks</span>
+            <h2 data-nl>Waar het mis kan gaan</h2>
+            <h2 data-en>Where it can go wrong</h2>
+          </div>
+        </div>
+        <div class="split">
+          <div class="panel risk">
+            <h3 data-nl>Value co-destruction</h3>
+            <h3 data-en>Value co-destruction</h3>
+            <ul>
+              <li data-nl><b>Nepverkopers en -kopers.</b> Mensen die verificatie omzeilen en producten aanbieden die niet bestaan.</li>
+              <li data-en><b>Fake sellers and buyers.</b> People who bypass verification and offer products that do not exist.</li>
+              <li data-nl><b>Producten van slechte kwaliteit.</b> Een item dat niet aan de verwachting voldoet, of onderdelen mist.</li>
+              <li data-en><b>Poor quality products.</b> An item that does not meet expectations, or is missing parts.</li>
+              <li data-nl><b>Privacy en persoonsgegevens.</b> Registratie, locatie en verificatie vragen data; een datalek kost vertrouwen.</li>
+              <li data-en><b>Privacy and personal data.</b> Registration, location and verification require data; a data breach costs trust.</li>
+            </ul>
+          </div>
+          <div class="panel good">
+            <h3 data-nl>Hoe we dat aanpakken</h3>
+            <h3 data-en>How we address it</h3>
+            <ul>
+              <li data-nl>Verificatie van de studentenstatus en zichtbare reviews, zodat een profiel te controleren is vóór contact.</li>
+              <li data-en>Verification of student status and visible reviews, so a profile can be checked before contact.</li>
+              <li data-nl>Duidelijke eisen aan foto's en productbeschrijvingen; kwaliteit boven kwantiteit, naar het voorbeeld van De Plek.</li>
+              <li data-en>Clear requirements for photos and product descriptions; quality over quantity, following De Plek's example.</li>
+              <li data-nl>Zo min mogelijk persoonsgegevens verzamelen en transparant zijn over wat er wel nodig is.</li>
+              <li data-en>Collect as little personal data as possible and be transparent about what is genuinely needed.</li>
+              <li data-nl>Twee partijen die elkaar lokaal ontmoeten, in plaats van een anonieme verzending.</li>
+              <li data-en>Two parties who meet locally, instead of an anonymous shipment.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESEARCH ============ -->
+      <section>
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Onderzoek</span><span class="kicker" data-en>Research</span>
+            <h2 data-nl>Hoe we dit testen</h2>
+            <h2 data-en>How we test this</h2>
+          </div>
+        </div>
+        <div class="split" style="margin-bottom:16px">
+          <div class="panel">
+            <h3 data-nl>Onderzoeksvraag</h3><h3 data-en>Research question</h3>
+            <p style="margin:0;color:var(--muted);font-size:.94rem" data-nl>Hoe kan het Doorgeefluik-prototype worden verbeterd om beter aan te sluiten op de behoeften en verwachtingen van studenten in Leeuwarden?</p>
+            <p style="margin:0;color:var(--muted);font-size:.94rem" data-en>How can the Doorgeefluik prototype be improved to better meet the needs and expectations of students living in Leeuwarden?</p>
+          </div>
+          <div class="panel">
+            <h3 data-nl>Aanpak</h3><h3 data-en>Approach</h3>
+            <p style="margin:0;color:var(--muted);font-size:.94rem" data-nl>Criteriumgerichte purposive sampling: tien studenten van 18 jaar en ouder die in Leeuwarden studeren en op zichzelf wonen. Semi-gestructureerde interviews van 25–35 minuten met drie prototype-taken — kopen, verkopen en vertrouwen controleren. Analyse volgens de thematische methode van Braun en Clarke (2006).</p>
+            <p style="margin:0;color:var(--muted);font-size:.94rem" data-en>Criterion-based purposive sampling: ten students aged 18 or over who study in Leeuwarden and live independently. Semi-structured interviews of 25–35 minutes with three prototype tasks — buying, selling and checking trust. Analysis following Braun and Clarke's (2006) thematic method.</p>
+          </div>
+        </div>
         <ol class="steps">
           <li>
-            <strong data-nl>Voorbereiding</strong><strong data-en>Preparation</strong>
+            <b data-nl>Voorbereiding</b><b data-en>Preparation</b>
             <span data-nl>Onderzoeksvraag, samplingcriteria en interviewgids opstellen; pilotinterview om duidelijkheid en lengte te checken.</span>
             <span data-en>Set the research question, sampling criteria and interview guide; pilot interview to check clarity and length.</span>
           </li>
           <li>
-            <strong data-nl>Data verzamelen</strong><strong data-en>Data collection</strong>
+            <b data-nl>Data verzamelen</b><b data-en>Data collection</b>
             <span data-nl>Tien individuele interviews met dezelfde prototypeversie; transcriberen en anonimiseren met deelnemer-ID's.</span>
             <span data-en>Ten individual interviews using the same prototype version; transcribe and anonymise with participant IDs.</span>
           </li>
           <li>
-            <strong data-nl>Analyseren</strong><strong data-en>Analysis</strong>
+            <b data-nl>Analyseren</b><b data-en>Analysis</b>
             <span data-nl>Open coderen, codes bundelen tot thema's, thema's toetsen aan de transcripten en bevindingen onderbouwen met citaten.</span>
             <span data-en>Open coding, grouping codes into themes, testing themes against the transcripts and supporting findings with quotations.</span>
           </li>
           <li>
-            <strong data-nl>Prototype verbeteren en hertesten</strong><strong data-en>Improve and retest the prototype</strong>
+            <b data-nl>Prototype verbeteren en hertesten</b><b data-en>Improve and retest the prototype</b>
             <span data-nl>Aanpassingen doorvoeren op basis van de bevindingen, daarna een korte hertest met drie tot vijf studenten.</span>
             <span data-en>Apply changes based on the findings, then a short retest with three to five students.</span>
           </li>
         </ol>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:0">
-        <h2 data-nl>Over dit project</h2>
-        <h2 data-en>About this project</h2>
-        <p data-nl>Doorgeefluik is een design challenge van BEH2 Groep 1 aan NHL Stenden Hogeschool in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer en Roos Jonkman. Het prototype bestaat uit visuele schermen en wordt getest met potentiële gebruikers voordat het verder wordt ontwikkeld.</p>
-        <p data-en>Doorgeefluik is a design challenge by BEH2 Group 1 at NHL Stenden University in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer and Roos Jonkman. The prototype consists of visual screens and is tested with potential users before further development.</p>
-      </div>
+      <section>
+        <div class="sechead">
+          <div>
+            <span class="kicker" data-nl>Project</span><span class="kicker" data-en>Project</span>
+            <h2 data-nl>Over dit project</h2>
+            <h2 data-en>About this project</h2>
+          </div>
+        </div>
+        <div class="panel">
+          <p style="margin:0;color:var(--muted);font-size:.95rem" data-nl>Doorgeefluik is een design challenge van BEH2 Groep 1 aan NHL Stenden Hogeschool in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer en Roos Jonkman. Het prototype bestaat uit visuele schermen en wordt getest met potentiële gebruikers voordat het verder wordt ontwikkeld.</p>
+          <p style="margin:0;color:var(--muted);font-size:.95rem" data-en>Doorgeefluik is a design challenge by BEH2 Group 1 at NHL Stenden University in Leeuwarden: Freek Klinkenberg, Jannes van Giersbergen, Fiene Ledeboer, Roos Meijer and Roos Jonkman. The prototype consists of visual screens and is tested with potential users before further development.</p>
+        </div>
+      </section>
     </div>
   </section>
 </main>
 
-<footer class="site">
+<!-- ============ FOOTER ============ -->
+<footer>
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="fgrid">
       <div>
-        <h4>Doorgeefluik</h4>
-        <p data-nl>Tweedehands marktplaats voor studenten in Leeuwarden. Kopen, verkopen en doorgeven — lokaal, betaalbaar en duurzaam.</p>
-        <p data-en>Second-hand marketplace for students in Leeuwarden. Buy, sell and pass on — local, affordable and sustainable.</p>
+        <div class="flogo">
+          <span class="glyph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#14523a" stroke-width="1.9" stroke-linejoin="round"><path d="M3 9l3-5h12l3 5"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <b>Doorgeefluik</b>
+        </div>
+        <p data-nl>Samen voor een duurzamere en sterkere studentencommunity.</p>
+        <p data-en>Together for a more sustainable and stronger student community.</p>
+        <div class="socials">
+          <a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.4A6.4 6.4 0 1018.4 12 6.4 6.4 0 0012 5.6zm0 10.6A4.2 4.2 0 1116.2 12 4.2 4.2 0 0112 16.2zm6.7-10.9a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg></a>
+          <a href="#top" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6A22 22 0 0014.3 3.5c-2.3 0-3.9 1.4-3.9 4v2.4H7.7V13h2.7v8z"/></svg></a>
+          <a href="#top" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.4 4.4 0 01-1-2.8h-3.2v12.3a2.4 2.4 0 11-1.7-2.3v-3.3a5.7 5.7 0 105.2 5.7V9.9a7.5 7.5 0 004.3 1.4V8.1a4.4 4.4 0 01-3.6-2.3z"/></svg></a>
+        </div>
       </div>
       <div>
-        <h4 data-nl>Bronnen</h4>
-        <h4 data-en>Sources</h4>
-        <p style="font-size:.85rem">
-          Freeman, R. E. (1984). <em>Strategic management: A stakeholder approach.</em> Pitman.<br>
-          Geissdoerfer, M., et al. (2017). The circular economy: A new sustainability paradigm? <em>Journal of Cleaner Production, 143</em>, 757–768.<br>
-          Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. <em>Qualitative Research in Psychology, 3</em>(2), 77–101.
-        </p>
+        <h4 data-nl>Snel naar</h4><h4 data-en>Quick links</h4>
+        <ul>
+          <li><a href="#top"><span data-nl>Home</span><span data-en>Home</span></a></li>
+          <li><a href="#categorieen"><span data-nl>Categorieën</span><span data-en>Categories</span></a></li>
+          <li><a href="#over"><span data-nl>Verkopen</span><span data-en>Sell</span></a></li>
+          <li><a href="#community"><span data-nl>Community</span><span data-en>Community</span></a></li>
+          <li><a href="#over"><span data-nl>Over ons</span><span data-en>About us</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-nl>Hulp</h4><h4 data-en>Help</h4>
+        <ul>
+          <li><a href="#over"><span data-nl>Veelgestelde vragen</span><span data-en>Frequently asked questions</span></a></li>
+          <li><a href="#over"><span data-nl>Veilig kopen en verkopen</span><span data-en>Buying and selling safely</span></a></li>
+          <li><a href="#over"><span data-nl>Contact</span><span data-en>Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-nl>Blijf op de hoogte</h4><h4 data-en>Stay up to date</h4>
+        <p data-nl>Ontvang de nieuwste deals, updates en studentenitems.</p>
+        <p data-en>Get the latest deals, updates and student items.</p>
+        <form class="sub" onsubmit="return false">
+          <input type="email" placeholder="E-mailadres" aria-label="E-mailadres">
+          <button type="submit" aria-label="Aanmelden">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
       </div>
     </div>
-    <div class="fine">
-      <span data-nl>Design challenge · BEH2 Groep 1 · NHL Stenden Hogeschool Leeuwarden · 2026</span>
-      <span data-en>Design challenge · BEH2 Group 1 · NHL Stenden University Leeuwarden · 2026</span>
+    <div class="fbottom">
+      <span data-nl>© 2026 Doorgeefluik. Alle rechten voorbehouden.</span>
+      <span data-en>© 2026 Doorgeefluik. All rights reserved.</span>
+      <div class="links">
+        <a href="#over"><span data-nl>Privacy</span><span data-en>Privacy</span></a>
+        <a href="#over"><span data-nl>Voorwaarden</span><span data-en>Terms</span></a>
+        <a href="#over"><span data-nl>Cookie-instellingen</span><span data-en>Cookie settings</span></a>
+      </div>
     </div>
   </div>
 </footer>
@@ -577,15 +990,37 @@
   var root = document.documentElement;
   var btnNl = document.getElementById('btn-nl');
   var btnEn = document.getElementById('btn-en');
+  var searchInput = document.querySelector('.searchbar input');
+
   function setLang(lang){
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
     btnNl.setAttribute('aria-pressed', String(lang === 'nl'));
     btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+    if (searchInput) {
+      searchInput.placeholder = lang === 'en' ? searchInput.dataset.phEn : searchInput.dataset.phNl;
+    }
+    var sel = document.querySelector('.searchbar select');
+    if (sel) {
+      Array.prototype.forEach.call(sel.options, function(o){
+        var wantNl = o.hasAttribute('data-nl');
+        var wantEn = o.hasAttribute('data-en');
+        o.hidden = (lang === 'en') ? wantNl : wantEn;
+        o.disabled = o.hidden;
+      });
+      var first = Array.prototype.filter.call(sel.options, function(o){ return !o.hidden; })[0];
+      if (first) sel.value = first.value;
+    }
     try { localStorage.setItem('dg-lang', lang); } catch(e){}
   }
+
   btnNl.addEventListener('click', function(){ setLang('nl'); });
   btnEn.addEventListener('click', function(){ setLang('en'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.heart'), function(h){
+    h.addEventListener('click', function(){ h.classList.toggle('liked'); });
+  });
+
   var saved = null;
   try { saved = localStorage.getItem('dg-lang'); } catch(e){}
   var initial = saved || ((navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en');
